@@ -1,0 +1,5 @@
+[bugtraq "GITHUB"]
+	url = https://github.com/pubg/terraform-provider-pgsauthadmin/pull/%BUGID%
+	loglinkregex = "#\\d+"
+	logregex = \\d+
+

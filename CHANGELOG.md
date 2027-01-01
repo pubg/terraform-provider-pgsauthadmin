@@ -1,2 +1,2 @@
 ## Changelog   
-* 6e0501f971dd313b8e566561fadc2210982ec32e feat: OIDC 발급자에 Kubernetes와 Entra ID 검증 유형 추가 (!6)
+* 3960a99afd62006532f95036d858ac7b40095d15 feat: GitLab ID 토큰으로 관리 API 인증 및 OIDC 공급자 단건 조회 지원 (!7)

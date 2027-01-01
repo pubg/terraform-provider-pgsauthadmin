@@ -3,12 +3,12 @@
 page_title: "pgsauthadmin_oidc_provider Resource - pgsauthadmin"
 subcategory: ""
 description: |-
-  One dynamic RS256 issuer. Requires trust-admin. Discovery is server-side. Use a new name for a new trust target.
+  One dynamic RS256 issuer. Writes require trust-admin or a permitted GitLab apply job. Discovery is server-side. Use a new name for a new trust target.
 ---
 
 # pgsauthadmin_oidc_provider (Resource)
 
-One dynamic RS256 issuer. Requires trust-admin. Discovery is server-side. Use a new name for a new trust target.
+One dynamic RS256 issuer. Writes require trust-admin or a permitted GitLab apply job. Discovery is server-side. Use a new name for a new trust target.
 
 ## Example Usage
 

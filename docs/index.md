@@ -3,7 +3,8 @@
 page_title: "pgsauthadmin Provider"
 description: |-
   Manage OIDC issuers, mappings, issuance rules and static service accounts through PGS Auth Control v2.
-  Use the admin host for one trust domain. Set PGS_AUTH_ADMIN_TOKEN_FILE to a file containing an Entra access token for that project's admin API. The file is read for each operation. Keep credentials outside Terraform configuration and state.
+  Use the admin host for one trust domain. Choose one credential source. Keep credentials outside Terraform configuration and state.
+  In GitLab CI, declare PGS_AUTH_ADMIN_GITLAB_ID_TOKEN under id_tokens. Set aud to the HTTPS admin origin followed by /admin/v2/issuers/plan for reads or /admin/v2/issuers/apply for the protected branch apply job. Each job supplies its own ID token directly to the admin API. Only individual issuer operations are supported.Set PGS_AUTH_ADMIN_TOKEN_FILE to a file containing an admin CLI ID token or an Entra app-only access token. The file is read for each operation.
   The separate pubg/pgsauth provider handles ephemeral authentication. Each provider works independently.
   Import existing managed objects by domain/name before applying changes. A Terraform apply can publish multiple revisions. To switch rules atomically, use the Control API changeset operation and reconcile the next plan.
 ---
@@ -11,7 +12,10 @@ description: |-
 # pgsauthadmin Provider
 
 Manage OIDC issuers, mappings, issuance rules and static service accounts through PGS Auth Control v2.
-Use the admin host for one trust domain. Set PGS_AUTH_ADMIN_TOKEN_FILE to a file containing an Entra access token for that project's admin API. The file is read for each operation. Keep credentials outside Terraform configuration and state.
+Use the admin host for one trust domain. Choose one credential source. Keep credentials outside Terraform configuration and state.
+
+- In GitLab CI, declare PGS_AUTH_ADMIN_GITLAB_ID_TOKEN under id_tokens. Set aud to the HTTPS admin origin followed by /admin/v2/issuers/plan for reads or /admin/v2/issuers/apply for the protected branch apply job. Each job supplies its own ID token directly to the admin API. Only individual issuer operations are supported.
+- Set PGS_AUTH_ADMIN_TOKEN_FILE to a file containing an admin CLI ID token or an Entra app-only access token. The file is read for each operation.
 
 The separate pubg/pgsauth provider handles ephemeral authentication. Each provider works independently.
 Import existing managed objects by domain/name before applying changes. A Terraform apply can publish multiple revisions. To switch rules atomically, use the Control API changeset operation and reconcile the next plan.
@@ -25,7 +29,7 @@ terraform {
   required_providers {
     pgsauthadmin = {
       source  = "pubg/pgsauthadmin"
-      version = "~> 1.0"
+      version = "~> 1.2"
     }
   }
 }
